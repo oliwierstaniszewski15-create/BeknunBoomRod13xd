@@ -1,0 +1,30 @@
+
+name: Build BeknunBoomRod
+
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build JAR
+        working-directory: BeknunBoomRod-1.5.0-COMPLETE
+        run: mvn --batch-mode clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BeknunBoomRod-JAR
+          path: BeknunBoomRod-1.5.0-COMPLETE/target/*.jar
+          if-no-files-found: error
