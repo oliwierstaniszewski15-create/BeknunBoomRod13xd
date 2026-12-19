@@ -1,0 +1,15 @@
+name: BeknunBoomRod
+version: 1.5.0
+main: pl.beknun.boomrod.Main
+api-version: '1.21'
+author: Beknun
+description: One-use aiming fishing rod with a controlled blast effect.
+commands:
+  boomrod:
+    description: Gives you a Beknun BoomRod.
+    usage: /boomrod
+    permission: boomrod.give
+permissions:
+  boomrod.give:
+    description: Allows the player to receive a BoomRod.
+    default: op

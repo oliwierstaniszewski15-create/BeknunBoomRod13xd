@@ -1,0 +1,5 @@
+range: 45.0
+damage-radius: 4.0
+# 4.0 health points = 2 hearts; this is a direct health cap, bypassing armor.
+target-health: 4.0
+fire-enabled: true
